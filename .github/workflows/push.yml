@@ -7,13 +7,16 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  ci:
+    uses: A4-Tacks/mini-rs-lib-ci/.github/workflows/ci.yml@main
+    with:
+      msrv: true
+      verify_features: '' # avoid unstable feature
   build-linux:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         include:
-          - toolchain: stable
-          - toolchain: nightly
           - toolchain: nightly
             features: unstable
     steps:
